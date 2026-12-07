@@ -1,0 +1,120 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  body {
+    background-color: #0B0B0D;
+    color: #F2F2F5;
+    min-height: 100vh;
+  }
+}
+
+.font-hud {
+  font-family: 'Chakra Petch', 'Inter', sans-serif;
+}
+
+.font-mono-tech {
+  font-family: 'JetBrains Mono', monospace;
+}
+
+/* Subtle diagonal carbon micro-texture matching the tactical HUD reference */
+.hud-surface {
+  background-color: #161619;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.012) 0px,
+    rgba(255, 255, 255, 0.012) 1px,
+    transparent 1px,
+    transparent 6px
+  );
+}
+
+.hud-card {
+  background-color: #1B1B1F;
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(255, 255, 255, 0.014) 0px,
+    rgba(255, 255, 255, 0.014) 1px,
+    transparent 1px,
+    transparent 5px
+  );
+}
+
+/* Notched tactical card silhouette */
+.hud-notch {
+  clip-path: polygon(
+    0 12px,
+    12px 0,
+    calc(100% - 16px) 0,
+    100% 16px,
+    100% calc(100% - 12px),
+    calc(100% - 12px) 100%,
+    16px 100%,
+    0 calc(100% - 16px)
+  );
+}
+
+.hud-notch-sm {
+  clip-path: polygon(
+    0 8px,
+    8px 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% calc(100% - 8px),
+    calc(100% - 8px) 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+/* Glowing amber vertical divider */
+.amber-spine-glow {
+  background: linear-gradient(
+    to bottom,
+    rgba(232, 125, 62, 0.05) 0%,
+    rgba(232, 125, 62, 0.35) 55%,
+    rgba(232, 125, 62, 0.9) 88%,
+    rgba(232, 125, 62, 0.2) 100%
+  );
+  box-shadow: 0 0 18px rgba(232, 125, 62, 0.45);
+}
+
+/* Subtle radar reticle watermark */
+.hud-reticle {
+  background-image:
+    radial-gradient(circle at center, transparent 42%, rgba(255, 255, 255, 0.025) 42.5%, transparent 43%),
+    radial-gradient(circle at center, transparent 58%, rgba(255, 255, 255, 0.025) 58.5%, transparent 59%),
+    radial-gradient(circle at center, transparent 74%, rgba(255, 255, 255, 0.02) 74.5%, transparent 75%);
+}
+
+@keyframes scanline {
+  0% {
+    transform: translateY(-100%);
+  }
+  100% {
+    transform: translateY(420%);
+  }
+}
+
+.animate-scan {
+  animation: scanline 2.2s ease-in-out infinite;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #0B0B0D;
+}
+::-webkit-scrollbar-thumb {
+  background: #27272D;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #E87D3E;
+}

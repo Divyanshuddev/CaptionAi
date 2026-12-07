@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: captionai-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install --upgrade pip uv && uv sync --frozen --no-dev
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.12.3"
+      - key: AI_PROVIDER
+        value: openrouter
+      - key: AI_MODEL
+        value: nvidia/nemotron-3.5-super-vl:free
+      - key: AI_API_KEY
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      - key: DATABASE_URL_UNPOOLED
+        sync: false
+      - key: CORS_ORIGINS
+        value: http://localhost:5173
+      - key: CORS_ORIGIN_REGEX
+        value: https://.*\.vercel\.app
+      - key: APP_URL
+        sync: false
+      - key: ENABLE_HISTORY
+        value: "true"
+      - key: MAX_UPLOAD_SIZE_MB
+        value: "10"
