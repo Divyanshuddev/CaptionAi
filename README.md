@@ -284,6 +284,22 @@ Deletes a saved generation record by ID.
 
 ---
 
+## Production Deployment (Vercel + Render + Neon)
+
+- **Backend on Render (`render.yaml` / `backend/`)**:
+  - **Root Directory**: `backend`
+  - **Build Command**: `pip install --upgrade pip uv && uv sync --frozen --no-dev`
+  - **Start Command**: `uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT`
+  - **Health Check Path**: `/api/health`
+  - **Environment Variables**: `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`, `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `CORS_ORIGINS`, `CORS_ORIGIN_REGEX` (`https://.*\.vercel\.app`), `APP_URL`, `ENABLE_HISTORY`, `MAX_UPLOAD_SIZE_MB`.
+- **Frontend on Vercel (`frontend/` + `frontend/vercel.json`)**:
+  - **Root Directory**: `frontend`
+  - **Build Command**: `npm run build`
+  - **Output Directory**: `dist`
+  - **Environment Variable**: `VITE_API_BASE_URL=https://<your-render-service>.onrender.com`
+
+---
+
 ## Troubleshooting
 
 - **"AI API key is not configured" (HTTP 503)**:

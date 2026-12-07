@@ -353,3 +353,44 @@ def test_openrouter_provider_request_and_response(tmp_path: Path) -> None:
     assert str(captured_requests[0].url) == "https://openrouter.ai/api/v1/chat/completions"
     assert captured_requests[0].headers["authorization"] == "Bearer sk-or-v1-test"
     assert captured_requests[0].headers["x-title"] == "CaptionAI"
+
+
+def test_root_endpoint_and_vercel_cors_headers(tmp_path: Path) -> None:
+    db_file = tmp_path / "cors_test.db"
+    cors_settings = Settings(
+        AI_PROVIDER="openrouter",
+        AI_API_KEY="test-key",
+        DATABASE_URL=f"sqlite:///{db_file}",
+        CORS_ORIGINS="https://caption-ai.vercel.app/",
+        CORS_ORIGIN_REGEX=r"https://.*\.vercel\.app",
+    )
+    assert cors_settings.cors_origin_list == ["https://caption-ai.vercel.app"]
+    assert cors_settings.resolved_app_url == "https://caption-ai.vercel.app"
+
+    init_db(cors_settings)
+    from app import main as main_mod
+
+    original_get_settings = main_mod.get_settings
+    main_mod.get_settings = lambda: cors_settings  # type: ignore[assignment]
+    try:
+        prod_app = main_mod.create_app()
+    finally:
+        main_mod.get_settings = original_get_settings
+
+    client = TestClient(prod_app)
+    root_res = client.get("/")
+    assert root_res.status_code == 200
+    assert root_res.json()["health"] == "/api/health"
+
+    preflight = client.options(
+        "/api/analyze",
+        headers={
+            "Origin": "https://caption-ai-preview-123.vercel.app",
+            "Access-Control-Request-Method": "POST",
+        },
+    )
+    assert preflight.status_code == 200
+    assert (
+        preflight.headers.get("access-control-allow-origin")
+        == "https://caption-ai-preview-123.vercel.app"
+    )
